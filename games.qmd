@@ -1,0 +1,21 @@
+---
+title: "NBA Games Data"
+format: html
+execute:
+  echo: true
+  warning: false
+  error: true
+---
+
+This document reads `Games.csv` and displays the first few rows of the game data using R and tidyverse.
+
+```{r}
+library(readr)
+library(dplyr)
+
+ames <- read_csv("Games.csv")
+cat("Loaded", nrow(ames), "rows from Games.csv\n")
+
+ames %>%
+  slice_head(n = 6)
+```
